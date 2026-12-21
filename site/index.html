@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Performance Dashboard | Ahmed Aljabri</title>
+<meta name="description" content="Interactive web edition of the Sales Performance Power BI report: revenue, trends, customers, products and sales-rep targets.">
+<meta name="author" content="Ahmed Aljabri">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Sales Performance · 2014–2017</p>
+      <h1 data-i18n="title">Revenue &amp; Sales Team Ledger</h1>
+    </div>
+  </div>
+  <button id="lang" class="lang" type="button" aria-label="Switch language">عربي</button>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <label><span data-i18n="f_year">Year</span><select id="f-year"></select></label>
+  <label><span data-i18n="f_region">Region</span><select id="f-region"></select></label>
+  <label><span data-i18n="f_category">Category</span><select id="f-category"></select></label>
+  <label><span data-i18n="f_ctype">Customer type</span><select id="f-ctype"></select></label>
+  <button id="reset" type="button" class="reset" data-i18n="reset">Reset</button>
+</nav>
+
+<main id="app" aria-busy="true">
+  <div id="status" class="status" role="status" data-i18n="loading">Loading sales data…</div>
+
+  <section class="kpis" id="kpis" aria-label="Key indicators"></section>
+
+  <section class="grid">
+    <article class="panel wide">
+      <header><h2 data-i18n="trend">Monthly sales trend</h2><p class="sub" id="trend-sub"></p></header>
+      <div class="chart" id="trend"></div>
+    </article>
+
+    <article class="panel">
+      <header><h2 data-i18n="subcat">Sales by sub-category</h2>
+        <button class="link" type="button" id="toggle-table" data-i18n="show_table">Show table</button></header>
+      <div class="legend" id="cat-legend"></div>
+      <div class="chart" id="subcat"></div>
+      <div class="table-wrap" id="subcat-table" hidden></div>
+    </article>
+
+    <article class="panel">
+      <header><h2 data-i18n="reps">Sales reps against annual target</h2><p class="sub" id="reps-sub"></p></header>
+      <div class="chart" id="reps"></div>
+    </article>
+
+    <article class="panel">
+      <header><h2 data-i18n="region">Sales by region</h2></header>
+      <div class="chart" id="region"></div>
+    </article>
+
+    <article class="panel">
+      <header><h2 data-i18n="weekday">Sales by order weekday</h2><p class="sub" data-i18n="weekday_sub">Friday and Saturday form the weekend, as in the Power BI model.</p></header>
+      <div class="chart" id="weekday"></div>
+    </article>
+
+    <article class="panel wide customers">
+      <header><h2 data-i18n="customers">Customer analytics</h2></header>
+      <div class="cust-grid">
+        <div>
+          <div class="cust-stats" id="cust-stats"></div>
+          <div class="chart" id="ctype"></div>
+          <div class="chart" id="payment"></div>
+        </div>
+        <div class="table-wrap" id="top-customers"></div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="foot_note">Figures are computed from Sales.xlsx with the same calculated columns as the Power BI model. Total Sales = price × quantity − discount + profit + tax + shipping.</p>
+  <p><span data-i18n="by">Built by</span> <a href="https://github.com/AAhmed339">Ahmed Aljabri</a> · <a href="https://github.com/AAhmed339/PowerBI-Sales-Performance-Dashboard" data-i18n="source">Source code</a></p>
+</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
